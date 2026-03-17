@@ -1,0 +1,201 @@
+:root {
+    --bg-grad-1: #0f172a;
+    --bg-grad-2: #1e1b4b;
+    --primary: #8b5cf6;
+    --primary-hover: #a78bfa;
+    --accent: #fbbf24;
+    --text-main: #f8fafc;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --hole-color: rgba(0, 0, 0, 0.6);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-main);
+    overflow: hidden;
+}
+
+.game-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    max-width: 800px;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(to right, #c084fc, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 30px rgba(192, 132, 252, 0.3);
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-box {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1rem 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 140px;
+}
+
+.stat-box .label {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.stat-box .value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.glow-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.glow-button:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 0 30px rgba(167, 139, 250, 0.6);
+    transform: translateY(-2px);
+}
+
+.glow-button:active {
+    transform: translateY(1px);
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    perspective: 800px;
+}
+
+.hole {
+    width: 120px;
+    height: 120px;
+    background: var(--hole-color);
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 10px 20px rgba(0,0,0,0.8), 0 2px 5px rgba(255,255,255,0.1);
+    border-bottom: 3px solid rgba(255,255,255,0.05);
+}
+
+.hole::before {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 20px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 50%;
+    filter: blur(5px);
+}
+
+.mole {
+    font-size: 5rem;
+    position: absolute;
+    bottom: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: bottom 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-drag: none;
+    line-height: 1;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5));
+}
+
+.hole.up .mole {
+    bottom: 5px;
+}
+
+/* Animations */
+@keyframes whackAnimation {
+    0% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(0.8) rotate(-15deg); filter: brightness(1.5); }
+    100% { transform: translateX(-50%) scale(1); }
+}
+
+.mole.whacked {
+    animation: whackAnimation 0.2s ease;
+}
+
+@media (max-width: 600px) {
+    .hole {
+        width: 90px;
+        height: 90px;
+    }
+    .mole {
+        font-size: 4rem;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+    .stats {
+        gap: 1rem;
+    }
+    .stat-box {
+        min-width: 100px;
+        padding: 0.8rem 1rem;
+    }
+}
